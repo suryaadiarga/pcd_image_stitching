@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.venv/
+venv/
+ENV/
+# Virtualenv inside backend
+backend/venv/
+# Flask uploads/results
+uploads/
+results/
+# OS files
+.DS_Store
+Thumbs.db
+# IDE
+.vscode/
+.idea/

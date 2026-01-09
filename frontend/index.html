@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Stitching Panorama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icon">📸</div>
+            <h1>Image Stitching Panorama</h1>
+            <p>Gabungkan 2-5 gambar menjadi panorama yang menakjubkan</p>
+        </header>
+
+        <div class="card">
+            <div class="method-selector">
+                <label for="method">Pilih Metode Feature Extraction:</label>
+                <select id="method">
+                    <option value="SIFT">SIFT - Paling Akurat (Lambat)</option>
+                    <option value="ORB">ORB - Paling Cepat</option>
+                    <option value="AKAZE">AKAZE - Balance</option>
+                    <option value="BRISK">BRISK - Cepat</option>
+                </select>
+            </div>
+
+            <div id="uploadArea" class="upload-area">
+                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                <div class="upload-content" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📤</div>
+                    <p class="upload-title">Klik untuk upload gambar</p>
+                    <p class="upload-subtitle">Pilih 2-5 gambar (JPG, PNG) dengan overlap 30-50%</p>
+                </div>
+            </div>
+
+            <div id="previewArea" class="preview-area" style="display: none;">
+                <div class="preview-header">
+                    <h3>Gambar yang Dipilih (<span id="imageCount">0</span>)</h3>
+                    <button onclick="resetUpload()" class="btn-secondary">Reset</button>
+                </div>
+                <div id="imageGrid" class="image-grid"></div>
+                <button id="processBtn" onclick="processImages()" class="btn-primary">
+                    Buat Panorama
+                </button>
+            </div>
+
+            <div id="progressArea" class="progress-area" style="display: none;">
+                <div class="progress-content">
+                    <div class="spinner"></div>
+                    <p id="progressText">Memproses...</p>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultArea" class="result-area" style="display: none;">
+                <div class="result-header">
+                    <h3>Hasil Panorama</h3>
+                    <div class="result-actions">
+                        <button id="downloadBtn" class="btn-success">Download</button>
+                        <button onclick="resetUpload()" class="btn-secondary">Buat Baru</button>
+                    </div>
+                </div>
+                <div class="result-image">
+                    <img id="resultImg" alt="Panorama Result">
+                </div>
+                <div class="result-info">
+                    <p>✓ Panorama berhasil dibuat!</p>
+                    <p id="resultDetails"></p>
+                </div>
+            </div>
+
+            <div id="errorArea" class="error-area" style="display: none;">
+                <p id="errorText"></p>
+            </div>
+        </div>
+
+        <div class="card info-card">
+            <h3>Tips untuk Hasil Terbaik:</h3>
+            <ul>
+                <li>Ambil foto dengan overlap 30-50% antar gambar</li>
+                <li>Usahakan kamera sejajar (tidak bergerak vertikal)</li>
+                <li>Pencahayaan konsisten antar foto</li>
+                <li>Gunakan tripod jika memungkinkan untuk stabilitas</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
